@@ -4,10 +4,15 @@
     "slug": "anaxago-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/logo-anaxago.png",
     "scheme": "anaxagomobile",
     "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1B3A5C",
     "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#1B3A5C"
+    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.quanticalsolutions.anaxago-mobile"
@@ -20,26 +25,47 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.quanticalsolutions.anaxagomobile",
+      "softInputMode": "adjustResize"
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/anaxago-logo-white.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#1B3A5C",
           "dark": {
-            "backgroundColor": "#000000"
+            "image": "./assets/images/anaxago-logo-white.png",
+            "imageWidth": 200,
+            "resizeMode": "contain",
+            "backgroundColor": "#1B3A5C"
           }
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L'application accède à vos photos pour envoyer vos justificatifs.",
+          "cameraPermission": "L'application accède à votre caméra pour photographier vos justificatifs."
+        }
+      ],
+      "expo-document-picker",
+      "./plugins/with-card-wallet"
     ],
     "experiments": {
       "typedRoutes": true,
